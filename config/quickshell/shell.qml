@@ -597,6 +597,7 @@ ShellRoot {
                                             MouseArea {
                                                 anchors.fill: parent
                                                 anchors.centerIn: parent
+                                                anchors.margins: 8
                                                 acceptedButtons: Qt.RightButton
 
                                                 onPressed: (mouse) => { timers = timers.filter((timer, i) => i !== index) }
