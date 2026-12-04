@@ -500,7 +500,7 @@ ShellRoot {
                                 property bool isActive: Hyprland.focusedWorkspace?.id === (wsID)
                                 property bool isUrgent: ws?.urgent ?? false
 
-                                text: isActive ? "" : ""
+                                text: isActive ? "" : (isUrgent ? "" : "")
                                 color: isActive ? Theme.colors.colorFG : (ws ? (isUrgent ? Theme.colors.colorAccent : Theme.colors.colorFGDarker) : Theme.colors.colorDim)
                                 font { family: root.fontIconSmall; pixelSize: root.fontSize; bold: true }
 
@@ -540,7 +540,7 @@ ShellRoot {
                                 property bool isActive: Hyprland.focusedWorkspace?.id === (wsID)
                                 property bool isUrgent: ws?.urgent ?? false
 
-                                text: isActive ? "" : ""
+                                text: isActive ? "" : (isUrgent ? "" : "")
                                 color: isActive ? Theme.colors.colorFG : (ws ? (isUrgent ? Theme.colors.colorAccent : Theme.colors.colorFGDarker) : Theme.colors.colorDim)
                                 font { family: root.fontIconSmall; pixelSize: root.fontSize; bold: true }
 
