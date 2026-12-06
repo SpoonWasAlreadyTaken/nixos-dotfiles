@@ -43,6 +43,8 @@ let
             background = themeVars.background;
             dark = themeVars.dark;
         };
+
+        qt = pkgs.replaceVars ./templates/qtcolors.conf (lib.mapAttrs (_: value: lib.removePrefix "#" value) themeVars);
     };
 in
 {
@@ -116,6 +118,50 @@ in
 
     };
 
+    qt = {
+        enable = true;
+        platformTheme.name = "qtct";
+
+        qt5ctSettings = {
+            Appearance = {
+                color_scheme_path = "${config.xdg.configHome}/qt5ct/colors/nix.conf";
+                custom_palette= true;
+                icon_theme = "Papirus-Dark";
+                standard_dialogs = "default";
+                style = "Fusion";
+            };
+
+            Fonts = {
+                fixed = "\"Cascadia Mono,12,-1,5,75,0,0,0,0,0,Bold\"";
+                general = "\"Cascadia Mono,12,-1,5,75,0,0,0,0,0,Bold\"";
+            };
+
+            Interface = {
+                gui_effects = "General, FaceMenu, AnimateCombo, AnimateTooltip, AnimateToolBox";
+            };
+        };
+
+        qt6ctSettings = {
+            Appearance = {
+                color_scheme_path = "${config.xdg.configHome}/qt6ct/colors/nix.conf";
+                custom_palette= true;
+                icon_theme = "Papirus-Dark";
+                standard_dialogs = "default";
+                style = "Fusion";
+            };
+
+            Fonts = {
+                fixed = "\"Cascadia Mono,12,-1,5,75,0,0,0,0,0,Bold\"";
+                general = "\"Cascadia Mono,12,-1,5,75,0,0,0,0,0,Bold\"";
+            };
+
+            Interface = {
+                gui_effects = "General, FaceMenu, AnimateCombo, AnimateTooltip, AnimateToolBox";
+            };
+        };
+
+    };
+
 
     home.file = { 
         ".themes/gtk-fractal/index.theme".source = ./theming/gtk-fractal/index.theme;
@@ -154,6 +200,8 @@ in
         "satty/config.toml".source = generated.sattyconf;
         "satty/overrides.css".source = generated.sattycss;
         "lazygit/config.yml".source = generated.lazygit;
+        "qt5ct/colors/nix.conf".source = generated.qt;
+        "qt6ct/colors/nix.conf".source = generated.qt;
     };
 
 
