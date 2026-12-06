@@ -80,6 +80,7 @@ hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = tr
 -- software shortcuts
 hl.bind("PRINT", hl.dsp.exec_cmd("still -c 'slurp -o | grim -g - -t ppm -' | satty -f -")) --screenshots
 hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("dunstctl history-pop")) --dunst
+hl.bind(mainMod .. " + SHIFT + N", hl.dsp.exec_cmd("dunstctl close")) --dunst
 
 -- other rofi utils
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("rofi -show command -modi \"command:~/.config/hypr/rofi/quickmenu.sh\""))
