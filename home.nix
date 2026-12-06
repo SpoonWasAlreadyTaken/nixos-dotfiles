@@ -70,6 +70,8 @@ in
         defaultKeymap = "viins";
 
         initContent = ''
+            KEYTIMEOUT=5
+
             bindkey -v
 
             bindkey -M viins '^?' backward-delete-char
