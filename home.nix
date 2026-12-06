@@ -348,6 +348,7 @@ in
         trash-cli
         obs-studio
         r2modman
+        keepassxc
     ];
 
 
