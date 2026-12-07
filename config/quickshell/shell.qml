@@ -23,6 +23,8 @@ ShellRoot {
     property int cpuUsage: 0
     property var lastCpuIdle: 0
     property var lastCpuTotal: 0
+    property int cpuTemp: 0
+    property bool showCPUUsage: true
 
     property int gpuUsage: 0
     property int gpuTemp: 0
@@ -186,6 +188,17 @@ ShellRoot {
     }
 
     Process {
+        id: cpuTempProcess
+        command: [ "sh", "-c", "for h in /sys/class/hwmon/hwmon*; do " + "[ \"$(cat \"$h/name\" 2>/dev/null)\" = k10temp ] || continue; " + "awk '{printf \"%.0f\\n\", $1 / 1000}' \"$h/temp1_input\"; " + "exit 0; " + "done" ]
+        stdout: StdioCollector {
+            onStreamFinished: {
+                var temp = parseInt(text.trim())
+                if (!isNaN(temp)) cpuTemp = temp
+            }
+        }
+    }
+
+    Process {
         id: gpuProcess
         command: [ "sh", "-c", "nvidia-smi --query-gpu=utilization.gpu,temperature.gpu --format=csv,noheader,nounits " ]
         stdout: SplitParser {
@@ -309,7 +322,8 @@ ShellRoot {
         running: true
         repeat: true
         onTriggered: { 
-            cpuProcess.running = true 
+            cpuProcess.running = true
+            if (!showCPUUsage) cpuTempProcess.running = true
             memProcess.running = true 
             gpuProcess.running = true 
             networkProcess.running = true
@@ -408,16 +422,26 @@ ShellRoot {
                     anchors.leftMargin: 12
 
                     Text { /* CPU */
-                        text: cpuUsage + "%"
-                        color: lerpColor(Theme.colors.colorFGLight, Theme.colors.colorTertiary, cpuUsage / 100)
+                        text: (showCPUUsage ? cpuUsage + "%" : cpuTemp + "󰔄")
+                        color: lerpColor(Theme.colors.colorFGLight, Theme.colors.colorTertiary, (showCPUUsage ? cpuUsage : cpuTemp) / 100)
                         font { family: root.fontFamily; pixelSize: root.fontSize; bold: true }
                         Layout.alignment: Qt.AlignBaseline
+
+                        MouseArea {
+                            anchors.fill: parent
+                            onClicked: showCPUUsage  = !showCPUUsage
+                        }
                     } 
 
                     Text { /* ICON */
-                        text: ""
-                        color: lerpColor(Theme.colors.colorFGLight, Theme.colors.colorTertiary, cpuUsage / 100)
+                        text: showCPUUsage ? "" : tempIcon(cpuTemp)
+                        color: lerpColor(Theme.colors.colorFGLight, Theme.colors.colorTertiary, (showCPUUsage ? cpuUsage : cpuTemp) / 100)
                         font { family: root.fontIcon; pixelSize: root.fontSize; bold: true }
+
+                        MouseArea {
+                            anchors.fill: parent
+                            onClicked: showCPUUsage  = !showCPUUsage
+                        }
                     }
 
                     Rectangle {
