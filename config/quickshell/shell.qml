@@ -196,6 +196,8 @@ ShellRoot {
                 if (!isNaN(temp)) cpuTemp = temp
             }
         }
+
+        Component.onCompleted: running = true
     }
 
     Process {
