@@ -19,6 +19,13 @@ function Mode()
     return modes[m] or m
 end
 
+function CursorCount()
+    local cursors = #vim.api.nvim_buf_get_extmarks(0, vim.api.nvim_create_namespace('nvim.multicursor'), 0, -1, {}) + 1
+
+    return cursors > 1 and ('[%d]'):format(cursors) or ''
+end
+
+
 local function setup_custom_highlights()
     vim.api.nvim_set_hl(0, "TextHL", { fg= colors.background,bg=colors.primary,bold=true })
     vim.api.nvim_set_hl(0, "SymbolHL", { fg=colors.primary,bg= colors.background,bold=true })
@@ -47,7 +54,8 @@ setup_custom_highlights()
 
 
 local statusline = {
-    '%#GR3#',' ', '%#GR2#', ' ', '%#GR1#', ' ', '%#G3#', ' ', '%#TextHL#',' %{v:lua.Mode()}',
+    '%#GR3#',' ', '%#GR2#', ' ', '%#GR1#', ' ', '%#G3#', ' ',
+    '%#TextHL#',' %{v:lua.Mode()}', '%{v:lua.CursorCount()}',
     '%#GR0#', '','%#GR1#','', '%#GR2#','', '%#GR3#','',
 
     '%#G1#','', '%#G2#','', '%#G3#','','%#G0#', '',
