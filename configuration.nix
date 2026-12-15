@@ -267,6 +267,7 @@ in
     system.autoUpgrade.persistent = true;
     system.autoUpgrade.flake = "/home/spoon/nixos-dotfiles#spoon";
     system.autoUpgrade.flags = [ "--refresh" "--commit-lock-file" ];
+    system.autoUpgrade.randomizedDelaySec = "5min";
     systemd.services.nixos-upgrade = {
         requires = [ "nixos-flake-update.service" ];
         after = [ "nixos-flake-update.service" ];
@@ -279,6 +280,7 @@ in
     nix.gc.automatic = true;
     nix.gc.dates = "daily";
     nix.gc.options = "--delete-older-than 3d";
+    nix.gc.persistent = true;
     nix.settings.auto-optimise-store = true;
 
     programs.git = {
