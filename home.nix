@@ -259,6 +259,9 @@ in
 
             plugin = {
                 prepend_fetcher = [ { id = "git"; } ];
+                prepend_previewers = [ { url = "*.part"; run = "noop"; } { url = "**/*.part"; run = "noop"; } ];
+                prepend_preloaders = [ { url = "*.part"; run = "noop"; } { url = "**/*.part"; run = "noop"; } ];
+
             };
 
             opener = {
