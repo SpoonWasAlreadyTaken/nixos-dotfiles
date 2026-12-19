@@ -377,6 +377,7 @@ ShellRoot {
             }
 
             timers = updated
+            if (timers.length == 0) { timerPopup.visible = false }
         }
     }
 
