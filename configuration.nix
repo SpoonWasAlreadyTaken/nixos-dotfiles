@@ -207,9 +207,9 @@ in
             hyprshutdown
             hyprpolkitagent
             pulseaudio
-            wineWow64Packages.stagingFull
+            wineWow64Packages.unstableFull
             winetricks
-            wine64Packages.fonts
+            wineWow64Packages.fonts
             protontricks
 
 
