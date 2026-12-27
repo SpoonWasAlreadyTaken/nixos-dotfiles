@@ -239,6 +239,9 @@ in
 
     systemd.services.nixos-flake-update = {
         description = "Auto-update flake";
+        before = [ "nixos-upgrade.service" ];
+        requiredBy = [ "nixos-upgrade.service" ];
+
         serviceConfig = {
             Type = "oneshot";
             Restart = "on-failure";
@@ -254,14 +257,7 @@ in
            ${pkgs.nix}/bin/nix flake update
         '';
     };
-    systemd.timers.nixos-flake-update = {
-        wantedBy = [ "timers.target" ];
-        timerConfig = {
-            OnCalendar = "weekly";
-            Persistent = true;
-        };
-    };
-
+        
     system.autoUpgrade.enable = true;
     system.autoUpgrade.dates = "weekly";  
     system.autoUpgrade.persistent = true;
@@ -269,8 +265,6 @@ in
     system.autoUpgrade.flags = [ "--refresh" "--commit-lock-file" ];
     system.autoUpgrade.randomizedDelaySec = "5min";
     systemd.services.nixos-upgrade = {
-        requires = [ "nixos-flake-update.service" ];
-        after = [ "nixos-flake-update.service" ];
         serviceConfig = {
             ExecStartPre = [ "${pkgs.util-linux}/bin/runuser -u spoon -- ${pkgs.coreutils}/bin/env XDG_RUNTIME_DIR=/run/user/1000 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus ${pkgs.libnotify}/bin/notify-send -u critical 'NixOS' 'System upgrade started.'" ];
             ExecStartPost = [ "${pkgs.util-linux}/bin/runuser -u spoon -- ${pkgs.coreutils}/bin/env XDG_RUNTIME_DIR=/run/user/1000 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus ${pkgs.libnotify}/bin/notify-send -u critical 'NixOS' 'System upgrade finished.'" ];
